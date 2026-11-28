@@ -1,15 +1,15 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
 """Capture d'écran pour la diffusion.
 
-DxgiCapture — duplication de bureau DXGI (Windows 8+). La carte graphique fournit
+DxgiCapture : duplication de bureau DXGI (Windows 8+). La carte graphique fournit
 l'image et la liste des zones modifiées ; l'appel attend une nouvelle image sans
 occuper le processeur. C'est la méthode utilisée dès qu'elle est disponible.
 Sur un écran HDR, l'image du bureau est en virgule flottante (scRGB) : elle est
 ramenée en couleurs normales (sRGB 8 bits) par un petit programme exécuté sur la
 carte graphique, sinon les zones claires seraient écrasées en blanc.
 
-GdiCapture — capture GDI classique (mss). Repli quand DXGI ne peut pas dupliquer
+GdiCapture : capture GDI classique (mss). Repli quand DXGI ne peut pas dupliquer
 l'écran (pilote, écran pivoté, bureau sécurisé, session à distance...).
 
 Les deux rendent la même chose : grab() renvoie None si rien n'a changé, sinon

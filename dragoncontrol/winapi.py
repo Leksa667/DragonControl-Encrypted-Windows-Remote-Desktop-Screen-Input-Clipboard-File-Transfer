@@ -1,5 +1,5 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
 """Appels Win32 via ctypes : DPI, injection souris/clavier, presse-papiers,
 hook clavier bas niveau et glisser-déposer de fichiers."""
 import ctypes
@@ -250,8 +250,8 @@ def own_integrity():
 
 def input_block_reason():
     """None si ce processus peut injecter souris et clavier maintenant, sinon :
-    'secure' — écran de verrouillage ou fenêtre UAC (bureau sécurisé) ;
-    'admin'  — la fenêtre au premier plan appartient à un programme plus élevé
+    'secure' : écran de verrouillage ou fenêtre UAC (bureau sécurisé) ;
+    'admin'  : la fenêtre au premier plan appartient à un programme plus élevé
                que nous : Windows (UIPI) rejette alors TOUTES les entrées
                injectées, déplacement de souris compris, sans erreur."""
     hdesk = user32.OpenInputDesktop(0, False, 0x0001)  # DESKTOP_READOBJECTS

@@ -1,5 +1,5 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
 """Interface DragonControl : fenêtre principale, visionneuse, terminal, icône de zone de notification."""
 import os
 import queue
@@ -136,7 +136,7 @@ class Viewer:
         self.win = tk.Toplevel(self.root)
         peer = config.load()["peer"].get("name") or "PC distant"
         self.peer = peer
-        self.win.title(f"DragonControl — {peer}")
+        self.win.title(f"DragonControl | {peer}")
         self.win.configure(bg="black")
         self.win.geometry("1280x780")
         try:
@@ -255,7 +255,7 @@ class Viewer:
         why = f" ({err})" if err else ""
         self.status.configure(text="Déconnecté", fg=BAD)
         self.conn_banner.configure(
-            text=f"Connexion perdue avec {self.peer} — reconnexion automatique… (essai {self.attempt}){why}")
+            text=f"Connexion perdue avec {self.peer} : reconnexion automatique… (essai {self.attempt}){why}")
         if not self.conn_banner.winfo_ismapped():
             self.conn_banner.pack(fill="x", before=self.canvas)
         self.win.after(self.RETRY_MS if self.attempt > 1 else 500, self._connect)
@@ -463,7 +463,7 @@ class Terminal:
         self.win = tk.Toplevel(app.root)
         peer = config.load()["peer"].get("name") or "PC distant"
         self.peer = peer
-        self.win.title(f"Terminal — {peer}")
+        self.win.title(f"Terminal | {peer}")
         self.win.geometry("980x600")
         self.win.configure(bg=BG)
         try:
@@ -497,7 +497,7 @@ class Terminal:
         self.entry.bind("<Down>", lambda e: self._hist(1))
         self.entry.bind("<Control-l>", lambda e: self.out.delete("1.0", "end"))
         self.entry.focus_set()
-        self._write(f"PowerShell sur {peer} — tape une commande puis Entrée. Ctrl+L efface.\n", "info")
+        self._write(f"PowerShell sur {peer} : tape une commande puis Entrée. Ctrl+L efface.\n", "info")
         self.win.protocol("WM_DELETE_WINDOW", self.close)
 
     def _write(self, text, tag=None):
@@ -605,7 +605,7 @@ class App:
         top = ttk.Frame(r, padding=(20, 18, 20, 6))
         top.pack(fill="x")
         ttk.Label(top, text="\U0001F409 DragonControl", style="Title.TLabel").pack(anchor="w")
-        ttk.Label(top, text=f"v{__version__} — par {__author__}", style="Muted.TLabel").pack(anchor="w")
+        ttk.Label(top, text=f"v{__version__} | par {__author__}", style="Muted.TLabel").pack(anchor="w")
         self.me_lbl = ttk.Label(top, text="", style="Muted.TLabel")
         self.me_lbl.pack(anchor="w", pady=(2, 0))
 
@@ -720,7 +720,7 @@ class App:
             self.dot.itemconfigure(self.dot_id, fill=GOOD if up else BAD)
             self.peer_lbl.configure(text=peer or "PC associé")
             via = self.host.link.peer_addr if up and self.host.link else None
-            self.peer_sub.configure(text=f"Connecté via {via}" if up else "Hors ligne — DragonControl est-il lancé sur l'autre PC ?")
+            self.peer_sub.configure(text=f"Connecté via {via}" if up else "Hors ligne : DragonControl est-il lancé sur l'autre PC ?")
             for b in (self.view_btn, self.term_btn, self.files_btn):
                 b.configure(state="normal" if up else "disabled")
         if self.controlled:
@@ -830,7 +830,7 @@ class App:
             if ok:
                 for b in row.winfo_children():
                     b.configure(state="disabled")
-                status.configure(text="Confirmé ici — en attente de « Accepter » sur l'autre PC…")
+                status.configure(text="Confirmé ici, en attente de « Accepter » sur l'autre PC…")
             else:
                 self._close_wait()
         ttk.Button(row, text="Même code", style="Accent.TButton", command=lambda: answer(True)).pack(side="left", padx=6)
@@ -986,11 +986,11 @@ class App:
         cfg = config.load()
         peer = cfg["peer"].get("name") or "aucun PC"
         if self.controlled:
-            key, tip = "ctl", f"DragonControl — {peer} contrôle ce PC"
+            key, tip = "ctl", f"DragonControl | {peer} contrôle ce PC"
         elif self.host.peer_online:
-            key, tip = "on", f"DragonControl — connecté à {peer}"
+            key, tip = "on", f"DragonControl | connecté à {peer}"
         else:
-            key, tip = "off", f"DragonControl — {peer} hors ligne"
+            key, tip = "off", f"DragonControl | {peer} hors ligne"
         try:
             self.tray.icon = self._tray_imgs[key]
             self.tray.title = tip

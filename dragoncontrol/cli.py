@@ -1,6 +1,6 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
-r"""dc — pilotage headless de l'autre PC.
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
+r"""dc : pilotage headless de l'autre PC.
 
   dc status                       état de l'association et du PC pair
   dc run "Get-Process | select -f 5"   lance une commande PowerShell là-bas
@@ -41,9 +41,9 @@ def main(argv=None):
         except Exception:
             pass
     winapi.set_dpi_aware()
-    p = argparse.ArgumentParser(prog="dc", description=f"DragonControl — pilotage de l'autre PC (par {__author__})",
+    p = argparse.ArgumentParser(prog="dc", description=f"DragonControl | pilotage de l'autre PC (par {__author__})",
                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    p.add_argument("--version", action="version", version=f"DragonControl {__version__} — par {__author__}")
+    p.add_argument("--version", action="version", version=f"DragonControl {__version__} | par {__author__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     r = sub.add_parser("run")

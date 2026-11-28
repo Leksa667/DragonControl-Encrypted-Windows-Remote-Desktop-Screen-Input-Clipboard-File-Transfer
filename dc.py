@@ -1,5 +1,5 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
 import os
 import sys
 

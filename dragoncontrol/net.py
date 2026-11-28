@@ -1,5 +1,5 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
 """Transport chiffré : défi-réponse HMAC mutuel sur clé pré-partagée,
 clés de session HKDF par direction, trames AES-256-GCM."""
 import hashlib
@@ -401,8 +401,8 @@ def connect(role, cfg=None, addrs=None, timeout=4.0, **params):
             sock.close()
             errors.append(f"{addr}: {e}")
     if auth_failed:
-        raise AuthError("connexion impossible — " + " ; ".join(errors))
-    raise OSError("connexion impossible — " + " ; ".join(errors))
+        raise AuthError("connexion impossible : " + " ; ".join(errors))
+    raise OSError("connexion impossible : " + " ; ".join(errors))
 
 
 class Server:

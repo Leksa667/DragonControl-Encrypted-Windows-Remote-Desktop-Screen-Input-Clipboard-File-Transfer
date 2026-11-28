@@ -1,5 +1,5 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
 """Test de bout en bout sur une seule machine : deux instances (PC-A sur
 127.0.0.1, PC-B sur 127.0.0.2) avec des configurations séparées.
 Usage : python tests/loopback_test.py"""
@@ -170,7 +170,7 @@ def main():
             dt = time.time() - t0
             check("envois non bloquants pendant le gel", dt < 0.5, f"{dt * 1000:.0f} ms pour 4000 messages")
             got = closed.wait(15)
-            check("coupure détectée par le battement de cœur", got, f"{time.time() - t0:.1f} s — {why.get('err')}")
+            check("coupure détectée par le battement de cœur", got, f"{time.time() - t0:.1f} s | {why.get('err')}")
         finally:
             suspend(b_pid, False)
         sc.close()

@@ -1,5 +1,5 @@
-# DragonControl — créé par Leksa667 from Netari (https://github.com/Leksa667)
-# Copyright (c) 2026 Leksa667 / Netari — licence MIT (voir LICENSE)
+# DragonControl | créé par Leksa667 from Netari (https://github.com/Leksa667)
+# Copyright (c) 2026 Leksa667 / Netari | licence MIT (voir LICENSE)
 """Découverte des PC DragonControl sur le réseau local (annonces UDP).
 Les annonces ne contiennent aucun secret : nom, port et identifiant public
 d'association (pour retrouver son pair même si son IP DHCP change)."""
