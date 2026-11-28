@@ -2,7 +2,7 @@
 
 # 🐉 DragonControl
 
-**Contrôle complet entre deux PC Windows — écran, souris, clavier, presse-papiers, fichiers et terminal.**
+**Contrôle complet entre deux PC Windows | écran, souris, clavier, presse-papiers, fichiers et terminal.**
 
 Créé par **[Leksa667](https://github.com/Leksa667) from Netari**
 
@@ -189,7 +189,7 @@ with AES-256-GCM. Works on the LAN and over Tailscale. Install with
 
 ## Auteur
 
-**Leksa667 from Netari** — [github.com/Leksa667](https://github.com/Leksa667)
+**Leksa667 from Netari** | [github.com/Leksa667](https://github.com/Leksa667)
 
 ## Licence
 
