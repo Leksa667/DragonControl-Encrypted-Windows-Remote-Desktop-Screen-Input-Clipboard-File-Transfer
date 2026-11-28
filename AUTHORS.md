@@ -1,6 +1,6 @@
-# Auteur
+# Author
 
-DragonControl a été créé par **Leksa667 from Netari**.
+DragonControl was created by **Leksa667 from Netari**.
 
-- GitHub : [github.com/Leksa667](https://github.com/Leksa667)
-- Société : Netari
+- GitHub: [github.com/Leksa667](https://github.com/Leksa667)
+- Company: Netari

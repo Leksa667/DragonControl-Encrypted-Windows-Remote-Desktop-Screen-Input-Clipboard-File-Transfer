@@ -1,37 +1,37 @@
-# Journal des versions
+# Changelog
 
-DragonControl — par Leksa667 from Netari.
+DragonControl | by Leksa667 from Netari
 
 ## 1.0.7
-- Capture d'écran DXGI (Desktop Duplication) en ctypes pur, avec repli GDI :
-  jusqu'à 60 images/s en 1080p au lieu de ~19.
-- Écrans HDR : capture en virgule flottante et conversion vers sRGB avec le
-  niveau de blanc SDR de Windows (plus d'image surexposée).
+- DXGI Desktop Duplication screen capture in pure ctypes, with GDI fallback:
+  up to 60 fps at 1080p instead of ~19.
+- HDR screens: floating-point capture converted to sRGB using the Windows SDR
+  white level (no more overexposed image).
 
 ## 1.0.6
-- Visionneuse : affichage par tuiles, seules les zones modifiées sont
-  recopiées (un curseur qui clignote ne redessine plus tout l'écran).
+- Viewer: tile-based rendering, only changed areas are redrawn (a blinking
+  cursor no longer repaints the whole screen).
 
 ## 1.0.5
-- Le délai d'une commande n'est plus utilisé comme délai de connexion TCP
-  (commandes beaucoup plus rapides hors de la maison).
+- The command timeout is no longer used as the TCP connect timeout (much
+  faster commands away from home).
 
 ## 1.0.4
-- Mode administrateur optionnel (tâche planifiée « DragonControl »,
+- Optional administrator mode (« DragonControl » scheduled task,
   `install.ps1 -Admin / -AdminOnly / -RemoveAdmin`).
 
 ## 1.0.3
-- Battement de cœur et reconnexion automatique de la visionneuse, touches
-  relâchées après une coupure brutale.
-- Envois non bloquants (file + thread d'écriture).
-- Détection de la fenêtre administrateur qui bloque souris et clavier,
-  commande `dc unblock`.
+- Heartbeat and automatic viewer reconnection; held keys released after a
+  brutal disconnect.
+- Non-blocking sends (queue + writer thread).
+- Detection of the admin window that blocks mouse and keyboard, `dc unblock`
+  command.
 
 ## 1.0.2
-- Association confirmée des deux côtés.
-- La découverte ne réécrit plus la configuration.
-- Presse-papiers distant soumis à l'interrupteur de partage.
+- Pairing confirmed on both sides.
+- Discovery no longer rewrites the configuration.
+- Remote clipboard gated by the sharing switch.
 
 ## 1.0.0
-- Première version : écran, souris/clavier, presse-papiers, fichiers,
-  terminal à distance, commande `dc`.
+- First release: screen, mouse/keyboard, clipboard, files, remote terminal,
+  `dc` command.
